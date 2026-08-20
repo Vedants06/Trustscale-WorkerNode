@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  node_first:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trustscale-node-${NODE_A_NUM}
+    ports:
+      - "0.0.0.0:${PORT_A}:${PORT_A}"
+    environment:
+      - NODE_ID=node_${NODE_A_NUM}
+      - NODE_PORT=${PORT_A}
+      - NODE_ADDRESS=${MY_LAN_IP}
+      - LB_URL=http://${VEDANT_LAPTOP_IP}:8000
+      - BEHAVIOR_MODE=honest
+      - BEHAVIOR_INTENSITY=0.5
+      - REPORT_INTERVAL_SECONDS=5
+      - LOG_LEVEL=INFO
+
+  node_second:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trustscale-node-${NODE_B_NUM}
+    ports:
+      - "0.0.0.0:${PORT_B}:${PORT_B}"
+    environment:
+      - NODE_ID=node_${NODE_B_NUM}
+      - NODE_PORT=${PORT_B}
+      - NODE_ADDRESS=${MY_LAN_IP}
+      - LB_URL=http://${VEDANT_LAPTOP_IP}:8000
+      - BEHAVIOR_MODE=honest
+      - BEHAVIOR_INTENSITY=0.5
+      - REPORT_INTERVAL_SECONDS=5
+      - LOG_LEVEL=INFO
